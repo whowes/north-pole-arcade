@@ -1,0 +1,10 @@
+{
+  "name": "North Pole Arcade",
+  "short_name": "Xmas Arcade",
+  "description": "Five festive offline Christmas games for the whole family.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#08121f",
+  "theme_color": "#0c2628"
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="North Pole Arcade" />
+  <meta name="theme-color" content="#0c2628" />
+  <link rel="manifest" href="manifest.json" />
+  <title>North Pole Arcade — Christmas Game Collection</title>
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="hub">
+    <div class="lights" aria-hidden="true">
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb blue"></span>
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb blue"></span>
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb blue"></span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-badge">Holiday Arcade · 5 Playable Games</div>
+      <h1>🎄 North Pole Arcade</h1>
+      <p class="hero-sub">
+        Pick a game below and jump straight in — every game works offline with synthesized Web Audio sound effects.
+      </p>
+      <button id="chime-btn" class="chime-toggle" type="button" aria-pressed="true">
+        <span id="chime-icon" aria-hidden="true">🔔</span> Menu Chimes: On
+      </button>
+    </header>
+
+    <section class="grid" aria-label="Christmas games">
+      <a class="card card-snake" href="christmas-snake/index.html">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">🐍</span>
+          <span class="tag">Classic</span>
+        </div>
+        <h2>Jingle Snake</h2>
+        <p>
+          Guide your candy-cane garland snake wearing a Santa hat through the snow.
+          Collect gifts, cookies, and golden bells with crisp sleigh-bell jingles.
+        </p>
+        <div class="card-meta">
+          <span>Arrows / WASD / Swipe</span>
+          <span>Toggleable Jingle Bells tune</span>
+        </div>
+        <span class="play-cta">Play Jingle Snake →</span>
+      </a>
+
+      <a class="card card-bubble" href="christmas-bubble-shooter/index.html">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">🔮</span>
+          <span class="tag">Puzzle</span>
+        </div>
+        <h2>Ornament Pop</h2>
+        <p>
+          Aim and launch shiny Christmas baubles to match 3+ and trigger avalanche drops.
+          Chain satisfying pops and unleash Bomb, Ice Row, and Rainbow Star power-ups.
+        </p>
+        <div class="card-meta">
+          <span>Mouse / Touch aim</span>
+          <span>Keys 1–3 power-ups · Space swap</span>
+        </div>
+        <span class="play-cta">Play Ornament Pop →</span>
+      </a>
+
+      <a class="card card-adventure" href="christmas-adventure/index.html">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">🏠</span>
+          <span class="tag">Platformer</span>
+        </div>
+        <h2>Gingerbread Dash</h2>
+        <p>
+          Run and jump across 3 snowy levels collecting presents and sweets.
+          Dodge roaring yetis and blaster-firing lightning robots to reach the gingerbread house door.
+        </p>
+        <div class="card-meta">
+          <span>Arrows / WASD + Space</span>
+          <span>3 classic Christmas songs</span>
+        </div>
+        <span class="play-cta">Play Gingerbread Dash →</span>
+      </a>
+
+      <a class="card card-3d" href="snowball-valley-3d/index.html">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">⛄</span>
+          <span class="tag tag-3d">3D FPS</span>
+        </div>
+        <h2>Snowball Valley 3D</h2>
+        <p>
+          Battle waves of elves across a first-person 3D snowy mountain valley.
+          Duck behind snow forts near the cabin, charge power snowballs, and track foes on radar.
+        </p>
+        <div class="card-meta">
+          <span>Easy Arrow / Pro Mouse</span>
+          <span>Click any elf to throw</span>
+        </div>
+        <span class="play-cta">Enter Snowball Valley →</span>
+      </a>
+
+      <a class="card card-snowman" href="snowman-builder/index.html">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">🥕</span>
+          <span class="tag tag-toddler">Ages 3+</span>
+        </div>
+        <h2>Build a Snowman!</h2>
+        <p>
+          A joyful touch-screen dress-up game for little ones with 40 fun items — blank snowman to start,
+          eyes, noses, mouths, hats, scarves, mittens, boots, acorns, stars, and a silly Surprise button!
+        </p>
+        <div class="card-meta">
+          <span>Big 1-tap touch buttons</span>
+          <span>40 items · Drag extras</span>
+        </div>
+        <span class="play-cta">Build a Snowman →</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <p>Made for holiday cheer · All 5 games run locally in your browser with zero external downloads.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Soft falling snow background
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(90, Math.max(40, Math.floor((window.innerWidth * window.innerHeight) / 14000)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.6,
+        vy: 16 + Math.random() * 34,
+        amp: 10 + Math.random() * 22,
+        speed: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.3 + Math.random() * 0.55
+      }));
+    }
+
+    let last = 0;
+    function drawSnow(ts) {
+      if (!last) last = ts;
+      const dt = Math.min((ts - last) / 1000, 0.05);
+      last = ts;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.phase += f.speed * dt;
+        if (f.y > window.innerHeight + 8) {
+          f.y = -8;
+          f.x = Math.random() * window.innerWidth;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(245, 251, 255, ${f.alpha})`;
+        ctx.arc(f.x + Math.sin(f.phase) * f.amp, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    requestAnimationFrame(drawSnow);
+
+    // Subtle menu bell chime on hover/click
+    let chimeEnabled = true;
+    let audioCtx = null;
+    const chimeBtn = document.getElementById("chime-btn");
+    const chimeIcon = document.getElementById("chime-icon");
+
+    function playChime(freq = 880, vol = 0.08) {
+      if (!chimeEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.3);
+      } catch {
+        // ignore audio errors before gesture
+      }
+    }
+
+    chimeBtn.addEventListener("click", () => {
+      chimeEnabled = !chimeEnabled;
+      chimeBtn.setAttribute("aria-pressed", String(chimeEnabled));
+      chimeIcon.textContent = chimeEnabled ? "🔔" : "🔕";
+      chimeBtn.innerHTML = `<span id="chime-icon" aria-hidden="true">${chimeEnabled ? "🔔" : "🔕"}</span> Menu Chimes: ${chimeEnabled ? "On" : "Off"}`;
+      if (chimeEnabled) playChime(987.77, 0.1);
+    });
+
+    const notes = [659.25, 783.99, 880.0, 1046.5];
+    document.querySelectorAll(".card").forEach((card, idx) => {
+      card.addEventListener("mouseenter", () => playChime(notes[idx % notes.length], 0.06));
+      card.addEventListener("click", () => playChime(1174.66, 0.1));
+    });
+  </script>
+</body>
+</html>

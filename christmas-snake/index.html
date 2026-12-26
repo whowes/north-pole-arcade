@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0c2620" />
+  <title>Jingle Snake — Christmas Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="header">
+      <div class="title-group">
+        <span class="ornament" aria-hidden="true">🎄</span>
+        <h1>Jingle Snake</h1>
+        <span class="ornament" aria-hidden="true">🔔</span>
+      </div>
+      <p class="subtitle">Collect gifts &amp; golden bells to hear the sleigh bells jingle</p>
+    </header>
+
+    <section class="hud" aria-label="Game status and controls">
+      <div class="stat-pill">
+        <span class="stat-label">Score</span>
+        <span id="score" class="stat-value">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Best</span>
+        <span id="high-score" class="stat-value">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Speed</span>
+        <span id="speed-level" class="stat-value">1</span>
+      </div>
+      <div class="hud-buttons">
+        <a class="icon-btn" href="../index.html" title="Back to Arcade" style="text-decoration:none;">
+          <span aria-hidden="true">🏠</span>
+        </a>
+        <button id="sound-btn" class="icon-btn" type="button" title="Toggle jingle bell sound effects" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">🔔</span>
+          <span class="btn-label">SFX</span>
+        </button>
+        <button id="music-btn" class="icon-btn" type="button" title="Toggle background Jingle Bells melody" aria-pressed="false">
+          <span id="music-icon" aria-hidden="true">🎵</span>
+          <span class="btn-label">Tune</span>
+        </button>
+        <button id="pause-btn" class="icon-btn" type="button" title="Pause or resume game (Space / P)" disabled>
+          <span id="pause-icon" aria-hidden="true">⏸</span>
+          <span class="btn-label">Pause</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="board-frame">
+      <div class="lights lights-top" aria-hidden="true">
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="520" height="520" aria-label="Christmas Snake game board"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div id="overlay-emoji" class="overlay-emoji" aria-hidden="true">🎅</div>
+            <h2 id="overlay-title">Ready to Sleigh?</h2>
+            <p id="overlay-text">
+              Use <strong>Arrow keys</strong> or <strong>WASD</strong> to steer.
+              Eat gifts, candy canes, and gingerbread — grab the shimmering
+              <strong>golden bell</strong> for bonus points!
+            </p>
+            <div id="overlay-score" class="overlay-score hidden"></div>
+            <button id="start-btn" class="primary-btn" type="button">Play &amp; Jingle</button>
+            <div class="overlay-hint">Space / P to pause · R to restart · Swipe supported</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lights lights-bottom" aria-hidden="true">
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb green"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb green"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch directional controls">
+      <button class="dpad-btn up" data-dir="up" type="button" aria-label="Move up">▲</button>
+      <div class="dpad-middle">
+        <button class="dpad-btn left" data-dir="left" type="button" aria-label="Move left">◀</button>
+        <button class="dpad-btn down" data-dir="down" type="button" aria-label="Move down">▼</button>
+        <button class="dpad-btn right" data-dir="right" type="button" aria-label="Move right">▶</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with synthesized Web Audio sleigh bells · Works offline</p>
+    </footer>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

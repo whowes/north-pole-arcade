@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Build a Snowman — Toddler Holiday Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="top-btn home-btn" href="../index.html" aria-label="Back to arcade">🏠</a>
+      <h1 class="title">⛄ Build a Snowman!</h1>
+      <div class="top-actions">
+        <button id="surprise-btn" class="top-btn fun-btn" type="button" aria-label="Surprise snowman">
+          🎲 <span class="hide-sm">Surprise!</span>
+        </button>
+        <button id="clear-btn" class="top-btn clear-btn" type="button" aria-label="Start over">
+          🧹 <span class="hide-sm">Clear</span>
+        </button>
+        <button id="sound-btn" class="top-btn sound-btn" type="button" aria-pressed="true" aria-label="Toggle sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <section class="stage-wrap">
+        <canvas id="snowman-canvas" width="540" height="580" aria-label="Snowman canvas"></canvas>
+      </section>
+
+      <aside class="picker" aria-label="Snowman dress-up items">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-cat="eyes" type="button" role="tab" aria-selected="true">
+            <span class="tab-emoji">👀</span>
+            <span class="tab-label">Eyes</span>
+          </button>
+          <button class="tab" data-cat="noses" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🥕</span>
+            <span class="tab-label">Noses</span>
+          </button>
+          <button class="tab" data-cat="mouths" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">😄</span>
+            <span class="tab-label">Mouth</span>
+          </button>
+          <button class="tab" data-cat="hats" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🎩</span>
+            <span class="tab-label">Hats</span>
+          </button>
+          <button class="tab" data-cat="scarves" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🧣</span>
+            <span class="tab-label">Scarves</span>
+          </button>
+          <button class="tab" data-cat="arms" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🧤</span>
+            <span class="tab-label">Arms</span>
+          </button>
+          <button class="tab" data-cat="feet" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🥾</span>
+            <span class="tab-label">Boots</span>
+          </button>
+          <button class="tab" data-cat="extras" type="button" role="tab" aria-selected="false">
+            <span class="tab-emoji">🌰</span>
+            <span class="tab-label">Extras</span>
+          </button>
+        </div>
+
+        <div id="items-grid" class="items-grid" aria-label="Items to tap and add"></div>
+
+        <p id="hint-text" class="hint-text">Tap any picture to put it on the snowman! Tap the snowman to make it giggle!</p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
